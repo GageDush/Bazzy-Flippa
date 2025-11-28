@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bazzy Flippa – SkyBlock Flip Hub</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #020617;
+      --bg-card: #020617;
+      --border-soft: #1f2937;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-secondary: #f97316;
+      --danger: #f97373;
+      --warn: #facc15;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(59,130,246,0.2), transparent 55%),
+        radial-gradient(circle at top right, rgba(248,113,113,0.16), transparent 50%),
+        #020617;
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 18px 32px;
+    }
+
+    /* TOP NAV LIKE SKIN.CLUB */
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.86);
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow:
+        0 18px 40px rgba(15,23,42,0.9),
+        0 0 0 1px rgba(15,23,42,0.8);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 20% 0, #f97316, transparent 55%),
+        radial-gradient(circle at 80% 100%, #22c55e, transparent 55%),
+        #0f172a;
+      box-shadow: 0 0 0 2px rgba(15,23,42,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-text-main {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.15s all;
+    }
+
+    .nav-pill--active,
+    .nav-pill:hover {
+      background: rgba(15,23,42,0.9);
+      border-color: rgba(148,163,184,0.6);
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-strong), #22c55e);
+      color: #0b1120;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(56,189,248,0.6);
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 18px;
+      margin-top: 20px;
+      align-items: stretch;
+    }
+
+    .hero-left {
+      padding: 20px 22px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 0 0, rgba(56,189,248,0.25), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(248,113,113,0.18), transparent 55%),
+        #020617;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow:
+        0 22px 45px rgba(15,23,42,0.95),
+        inset 0 0 0 1px rgba(15,23,42,0.75);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #a5b4fc;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      max-width: 420px;
+    }
+
+    .hero-title span {
+      color: var(--accent-strong);
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 440px;
+    }
+
+    .hero-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-primary {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-strong), #f97316);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(56,189,248,0.85);
+    }
+
+    .hero-secondary {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-right {
+      padding: 16px 16px 12px;
+      border-radius: 20px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(30,64,175,0.8);
+      box-shadow:
+        0 18px 40px rgba(15,23,42,0.9),
+        inset 0 0 0 1px rgba(15,23,42,0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .hero-right-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hero-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+    }
+
+    .hero-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .hero-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .hero-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    /* FILTER + STATUS BAR */
+
+    .deck-header {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .deck-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .filter-input {
+      background: #020617;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: var(--text-main);
+      min-width: 250px;
+    }
+
+    #status {
+      font-size: 0.8rem;
+      color: #93c5fd;
+    }
+
+    /* CARD GRID (ITEMS) */
+
+    .card-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      background:
+        radial-gradient(circle at 0 0, rgba(56,189,248,0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(234,179,8,0.12), transparent 55%),
+        #020617;
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow:
+        0 14px 32px rgba(15,23,42,0.9),
+        inset 0 0 0 1px rgba(15,23,42,0.9);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item-id {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.55);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .score-badge {
+      min-width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(15,23,42,0.95);
+      border: 2px solid rgba(15,23,42,0.95);
+    }
+
+    .score-green {
+      background: radial-gradient(circle at 30% 0, #bbf7d0, #22c55e);
+      color: #022c22;
+    }
+
+    .score-yellow {
+      background: radial-gradient(circle at 30% 0, #fef9c3, #facc15);
+      color: #422006;
+    }
+
+    .score-red {
+      background: radial-gradient(circle at 30% 0, #fee2e2, #f97373);
+      color: #450a0a;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 1px 0;
+    }
+
+    .metric-row strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .metric-row .label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+    }
+
+    .divider {
+      border-top: 1px solid rgba(30,64,175,0.7);
+      margin: 5px 0;
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.7rem;
+    }
+
+    .tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .tag--liquidity {
+      border-color: rgba(56,189,248,0.7);
+      color: #7dd3fc;
+    }
+
+    .tag--risk-low {
+      border-color: rgba(74,222,128,0.7);
+      color: #bbf7d0;
+    }
+
+    .tag--risk-high {
+      border-color: rgba(248,113,113,0.7);
+      color: #fecaca;
+    }
+
+    .tag--spread {
+      border-color: rgba(250,204,21,0.7);
+      color: #facc15;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .top-nav {
+        border-radius: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 12px 10px 24px;
+      }
+      .brand-text-main {
+        font-size: 0.9rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 1.35rem;
+      }
+      .filter-input {
+        min-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-logo">BF</div>
+        <div>
+          <div class="brand-text-main">Bazzy Flippa</div>
+          <div class="brand-text-sub">Skyblock flipping lab</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <button class="nav-pill nav-pill--active">Bazaar</button>
+        <button class="nav-pill">Crafting</button>
+        <button class="nav-pill">NPC</button>
+        <button class="nav-pill">Favorites</button>
+        <button class="nav-cta">Connect profile</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="hero-kicker">Prototype dashboard</div>
+          <div class="hero-title">
+            Scan the <span>Bazaar</span> for easy SkyBlock flips.
+          </div>
+          <div class="hero-sub">
+            Live prices from Hypixel, ranked by spread and liquidity. This is the playground before we add
+            crafting + NPC arbitrage flips.
+          </div>
+          <div class="hero-actions">
+            <button class="hero-primary">Start scanning</button>
+            <div class="hero-secondary">Filter items below, card score is a simple ROI-based prototype.</div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="hero-right-row">
+            <div>
+              <div class="hero-label">Engine status</div>
+              <div class="hero-value" id="status">Loading…</div>
+            </div>
+            <div>
+              <div class="hero-label">Mode</div>
+              <div class="hero-value">Instant bazaar flips</div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="hero-right-row">
+            <div>
+              <div class="hero-label">Filter</div>
+              <input id="filterInput" class="filter-input" placeholder="Example: ENCHANTED_SLIME_BALL" />
+            </div>
+          </div>
+          <div class="hero-chip-row">
+            <div class="hero-chip">ROI score badge</div>
+            <div class="hero-chip">Color = flip quality</div>
+            <div class="hero-chip">More metrics later</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="deck">
+        <div class="deck-header">
+          <div class="deck-title">Live bazaar cards</div>
+        </div>
+
+        <div id="cardContainer" class="card-grid">
+          <!-- JS will inject cards here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
